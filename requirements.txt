@@ -1,0 +1,48 @@
+# ============================================================
+# Adaptive Multimodal Scam Detection and Intelligence System
+# Python 3.12 | Local Inference & Development Dependencies
+# ------------------------------------------------------------
+# Install PyTorch first to match your CUDA driver or CPU environment.
+# Example (CUDA 12.4):
+#   pip install torch torchaudio torchvision --index-url https://download.pytorch.org/whl/cu124
+# Then install application dependencies:
+#   pip install -r requirements.txt
+# ============================================================
+
+# --- Core ML / Framework (install matching CPU/CUDA wheel separately) ---
+# torch>=2.5
+# torchaudio>=2.5
+# torchvision>=0.20
+
+# --- Web API & Server ---
+fastapi>=0.115
+uvicorn>=0.32
+pydantic>=2.10
+python-multipart>=0.0.12
+
+# --- Local Speech-to-Text (ASR) ---
+faster-whisper>=1.1
+av>=12.0
+
+# --- Transformer & Audio Feature Stack ---
+transformers>=4.44,<5
+datasets>=3.0,<4
+librosa>=0.10.1,<0.11
+soundfile>=0.12.1,<0.14
+scipy>=1.13
+soxr>=0.5
+
+# --- Data & Metrics ---
+numpy>=1.26,<3
+pandas>=2.2
+scikit-learn>=1.5
+
+# --- Research Plots & Utilities (training / evaluation scripts) ---
+matplotlib>=3.9
+seaborn>=0.13
+tqdm>=4.66
+python-dotenv>=1.0
+
+# --- Testing ---
+pytest>=8.0
+httpx>=0.27

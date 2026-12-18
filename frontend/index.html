@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adaptive Multimodal Scam Detection and Intelligence System</title>
+  <meta name="description" content="Acoustic, lexical, and multimodal deep learning scam phone call detection and intelligence platform.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+
+  <!-- Core Stylesheets -->
+  <link rel="stylesheet" href="/static/css/base.css?v=20261121d">
+  <link rel="stylesheet" href="/static/css/components.css?v=20261121d">
+  <link rel="stylesheet" href="/static/css/results.css?v=20261121d">
+  <link rel="stylesheet" href="/static/css/responsive.css?v=20261121d">
+</head>
+<body>
+
+  <!-- =========================================================================
+       Site Header & Navigation
+       ========================================================================= -->
+  <header class="site-header" role="banner">
+    <div class="app-container header-inner">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">🛡️</div>
+        <div class="brand-text">
+          <h1>
+            Adaptive Multimodal Scam Detection &amp; Intelligence
+            <span class="brand-tag">Detection Platform</span>
+          </h1>
+          <p class="brand-subtitle">Voice &amp; Dialogue Fraud Intelligence</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Live Backend Status Pill -->
+        <div class="engine-status-pill" id="engineStatusPill" role="status" aria-live="polite">
+          <span class="status-dot" id="engineStatusDot"></span>
+          <span id="engineStatusText">Engine: Checking...</span>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs" role="tablist" aria-label="Application Sections">
+          <button class="nav-tab-btn active" role="tab" aria-selected="true" data-view="analyze">
+            Analyze Call
+          </button>
+          <button class="nav-tab-btn" role="tab" aria-selected="false" data-view="guide">
+            Investigation Guide
+          </button>
+          <button class="nav-tab-btn" role="tab" aria-selected="false" data-view="privacy">
+            Privacy &amp; Ethics
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       Main Content Container
+       ========================================================================= -->
+  <main class="app-container" role="main">
+
+    <!-- -----------------------------------------------------------------------
+         VIEW 1: Analyze Call & Results Workspace
+         ----------------------------------------------------------------------- -->
+    <section class="view-section active" id="viewAnalyze" aria-label="Call Analysis Workspace">
+      
+      <!-- Three-Question Context Guidance Card -->
+      <div class="context-guidance-grid">
+        <article class="guidance-card">
+          <div class="guidance-header">
+            <span class="guidance-num">1</span>
+            <h3>What does this system do?</h3>
+          </div>
+          <p>
+            It inspects audio frequency spectra and conversational dialogue using six complementary deep learning models—led by 
+            Original Adaptive Reliability Fusion (12-D) and compared against AudioResNet18—to evaluate whether a telephone conversation is a fraudulent scam or legitimate communication.
+          </p>
+        </article>
+
+        <article class="guidance-card">
+          <div class="guidance-header">
+            <span class="guidance-num">2</span>
+            <h3>How do I analyze a recording?</h3>
+          </div>
+          <p>
+            Upload or drop any audio recording (WAV, MP3, AAC, 3GP, FLAC, OGG). Optionally paste the dialogue transcript 
+            to unlock DistilBERT text analysis and multimodal fusion classifiers.
+          </p>
+        </article>
+
+        <article class="guidance-card">
+          <div class="guidance-header">
+            <span class="guidance-num">3</span>
+            <h3>What happens to my data?</h3>
+          </div>
+          <p>
+            Uploaded recordings are evaluated strictly locally in temporary memory and completely unlinked 
+            upon analysis completion. No audio or text is ever logged, retained, or sent to third-party APIs.
+          </p>
+        </article>
+      </div>
+
+      <!-- Analysis Workspace Card -->
+      <div class="workspace-card">
+        <div class="workspace-title-row">
+          <div>
+            <h2>Analyse Call for Scam Risk</h2>
+            <p>Upload a call recording or paste dialogue text. The system automatically inspects voice patterns and speech for fraud.</p>
+          </div>
+
+          <div class="sample-selector-group">
+            <span>Or try a sample:</span>
+            <button class="sample-btn" id="sampleLegitBtn" type="button">
+              Sample 1: Legit Pharmacy
+            </button>
+            <button class="sample-btn" id="sampleScamBtn" type="button">
+              Sample 2: Urgent Bank Freeze
+            </button>
+          </div>
+        </div>
+
+        <!-- Global Error Banner -->
+        <div class="error-banner" id="errorBanner" role="alert" aria-live="assertive">
+          <span aria-hidden="true">⚠️</span>
+          <span id="errorMessageText"></span>
+        </div>
+
+        <!-- Input Grid: Audio Dropzone + Transcript Area -->
+        <div class="analysis-input-grid">
+          
+          <!-- Column 1: Audio Input -->
+          <div class="dropzone-container">
+            <div class="input-label">
+              <span>1. Audio Recording</span>
+              <span class="input-label-note">Audio File</span>
+            </div>
+
+            <!-- Drag & Drop Zone -->
+            <div class="audio-dropzone" id="audioDropzone" tabindex="0" role="button" aria-label="Upload audio recording">
+              <svg class="dropzone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <line x1="12" y1="19" x2="12" y2="23"/>
+                <line x1="8" y1="23" x2="16" y2="23"/>
+              </svg>
+              <div class="dropzone-prompt">
+                Drag &amp; drop audio file here, or <span>browse files</span>
+              </div>
+              <div class="dropzone-subtext">Max size: 50 MB • Native audio preview available</div>
+              <div class="format-pills">
+                <span class="format-pill">WAV</span>
+                <span class="format-pill">MP3</span>
+                <span class="format-pill">AAC</span>
+                <span class="format-pill">3GP</span>
+                <span class="format-pill">FLAC</span>
+                <span class="format-pill">OGG</span>
+                <span class="format-pill">M4A</span>
+              </div>
+              <input type="file" id="audioFileInput" accept=".wav,.mp3,.aac,.3gp,.flac,.ogg,.m4a" style="display: none;">
+            </div>
+
+            <!-- Selected File Card with Native Audio Player -->
+            <div class="file-selected-card" id="fileSelectedCard">
+              <div class="file-meta-row">
+                <div class="file-info">
+                  <div class="file-icon-badge" id="selectedFileBadge">WAV</div>
+                  <div class="file-details">
+                    <span class="file-name" id="selectedFileName">filename.wav</span>
+                    <span class="file-specs" id="selectedFileSpecs">0 MB • Audio</span>
+                  </div>
+                </div>
+                <button class="remove-file-btn" id="removeFileBtn" type="button" title="Remove and choose another file">
+                  Replace File
+                </button>
+              </div>
+
+              <div class="audio-player-wrapper">
+                <audio id="audioPreview" controls preload="metadata"></audio>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 2: Dialogue Transcript & Local Whisper ASR Inspector -->
+          <div class="transcript-container">
+            <div class="input-label">
+              <span>2. Call Transcript &amp; Local Whisper ASR</span>
+              <span class="transcript-source-badge" id="transcriptSourceBadge">Auto-ASR Enabled</span>
+            </div>
+
+            <!-- ASR Control Toolbar -->
+            <div class="asr-toolbar" id="asrToolbar">
+              <div class="asr-lang-group">
+                <select id="asrLanguageSelect" class="asr-select" title="Spoken Language for ASR">
+                  <option value="auto">Language: Auto-Detect</option>
+                  <option value="en">English (en)</option>
+                  <option value="hi">Hindi (hi)</option>
+                </select>
+              </div>
+
+              <div class="asr-btn-group">
+                <button type="button" class="btn-subtle" id="transcribeNowBtn" title="Run local Whisper speech recognition on uploaded audio" disabled>
+                  <span id="transcribeBtnSpinner" class="spinner-inline" style="display: none;"></span>
+                  <span id="transcribeBtnText">⚡ Transcribe Audio</span>
+                </button>
+                <button type="button" class="btn-subtle-link" id="clearTranscriptBtn" title="Clear transcript field">
+                  Clear
+                </button>
+              </div>
+            </div>
+
+            <textarea 
+              id="transcriptInput" 
+              class="transcript-textarea" 
+              placeholder="Audio recordings will be automatically converted to text via local Whisper ASR upon analysis.&#10;&#10;Or click '⚡ Transcribe Audio' above to inspect and edit the generated transcript before running classification. You can also paste or edit dialogue text manually."
+            ></textarea>
+
+            <div class="transcript-footer">
+              <div class="multimodal-hint" id="transcriptMetaStatus">
+                <span class="hint-dot"></span>
+                <span id="transcriptStatusText">Ready for ASR speech recognition or manual text</span>
+              </div>
+              <div>
+                <span id="transcriptWordCount">0 words</span> • <span id="transcriptCharCount">0 chars</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Action Controls Row -->
+        <div class="actions-row">
+          <div class="privacy-notice-inline">
+            <svg class="privacy-shield-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <span>Strict privacy: Local inference only, zero persistent retention.</span>
+          </div>
+
+          <button class="btn-primary" id="analyzeBtn" type="button" disabled>
+            <span>Analyse Conversation</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Real Processing Status Card (No fake progress percentages) -->
+      <div class="processing-card" id="processingCard" role="status" aria-live="polite">
+        <div class="processing-header">
+          <div class="spinner" aria-hidden="true"></div>
+          <span class="processing-title">Analysing Conversation for Scam Indicators...</span>
+        </div>
+        <div class="processing-steps-list" id="processingStepsList">
+          <div class="step-item" id="step1">Validating input files and dialogue text...</div>
+          <div class="step-item" id="step2">Transcribing and extracting voice features...</div>
+          <div class="step-item" id="step3">Evaluating acoustic patterns and conversational language...</div>
+          <div class="step-item" id="step4">Compiling overall scam risk assessment and explanation...</div>
+        </div>
+      </div>
+
+      <!-- Results Container (Dynamically rendered by results.js) -->
+      <div id="resultsContainer"></div>
+
+    </section>
+
+
+    <!-- -----------------------------------------------------------------------
+         VIEW 2: Investigation Guide & Methodology
+         ----------------------------------------------------------------------- -->
+    <section class="view-section" id="viewGuide" aria-label="Investigation Guide">
+      <div class="workspace-card">
+        <h2 style="margin-bottom: var(--space-xs);">Model Architecture &amp; Investigation Methodology</h2>
+        <p style="margin-bottom: var(--space-lg);">
+          Understand how each neural network branch evaluates suspicious phone calls, where they excel, and how to interpret their findings.
+        </p>
+
+        <div style="display: flex; flex-direction: column; gap: var(--space-lg);">
+          
+          <article class="guidance-card">
+            <h3 style="color: var(--accent-gold); margin-bottom: var(--space-xs);">1. Audio 2D CNN (Acoustic Spectral Branch)</h3>
+            <p>
+              The audio branch transforms raw audio into a 128-band Log-Mel Spectrogram with a time resolution of 2,320 frames 
+              (corresponding to contiguous 37.104-second windows). A 4-block 2D Convolutional Neural Network with Batch Normalization 
+              and Dropout inspects acoustic energy distributions, harmonic structures, background noise profiles, and cadence. 
+              Recordings longer than 37.1 seconds are sliced into sequential contiguous windows and aggregated using an arithmetic mean.
+            </p>
+          </article>
+
+          <article class="guidance-card">
+            <h3 style="color: var(--accent-gold); margin-bottom: var(--space-xs);">2. DistilBERT (Lexical Dialogue Branch)</h3>
+            <p>
+              The text branch fine-tunes a 6-layer bidirectional Transformer (DistilBERT) on conversational transcripts truncated 
+              to 128 tokens. It identifies semantic markers of social engineering, including synthetic urgency, authority impersonation 
+              (e.g., banks, law enforcement, tax agencies), unexpected monetary demands, and isolation tactics.
+            </p>
+          </article>
+
+          <article class="guidance-card" style="border-color: var(--accent-gold); background-color: var(--bg-surface);">
+            <h3 style="color: var(--accent-gold); margin-bottom: var(--space-xs);">3. Original Adaptive Reliability Fusion (12-D — Proposed Fusion Model)</h3>
+            <p>
+              The primary proposed model is Original Adaptive Reliability Fusion (12-D). It evaluates a 12-dimensional reliability feature vector that captures prediction confidence, vocal duration, word count, and modality presence to produce dynamic softmax gating weights \(w_{\text{audio}}\) and \(w_{\text{text}}\).
+            </p>
+            <ul style="padding-left: var(--space-md); color: var(--text-secondary); font-size: 0.875rem; margin-top: 8px; line-height: 1.6;">
+              <li><strong>Dynamic Softmax Gating:</strong> Adaptively routes decision weights between acoustic voice cadence and conversational linguistic markers.</li>
+              <li><strong>Modality Fallback:</strong> Automatically shifts 100% influence to the available branch if either audio or dialogue transcript is missing.</li>
+            </ul>
+          </article>
+
+          <article class="guidance-card">
+            <h3 style="color: var(--accent-gold); margin-bottom: var(--space-xs);">4. Multi-Model Comparison Suite (6 Models)</h3>
+            <p>
+              Every analyzed conversation is simultaneously cross-evaluated by six complementary neural architectures:
+            </p>
+            <ul style="padding-left: var(--space-md); color: var(--text-secondary); font-size: 0.875rem; margin-top: 8px; line-height: 1.6;">
+              <li><strong>Original Adaptive Reliability Fusion (12-D):</strong> Proposed multimodal gating architecture arbitrating dynamic reliability between acoustic voice patterns and conversational dialogue.</li>
+              <li><strong>AudioResNet18:</strong> Standard ResNet18 CNN acoustic benchmark baseline trained from scratch on log-Mel spectrograms.</li>
+              <li><strong>AudioScamCNN (Custom 4-block CNN):</strong> Custom 4-block 2D CNN inspecting 128-band log-Mel spectrogram cadence and harmonic structures.</li>
+              <li><strong>DistilBERT Transcript Classifier:</strong> Fine-tuned 6-layer bidirectional Transformer detecting urgency, authority impersonation, and deception markers.</li>
+              <li><strong>Confidence-Aware Late Fusion:</strong> Decision-level meta-classifier combining modality predictions weighted by calibrated confidence.</li>
+              <li><strong>Embedding Fusion Network:</strong> Joint intermediate representation fusion network concatenating 256-D audio and 768-D text embeddings before classification.</li>
+            </ul>
+          </article>
+
+          <article class="guidance-card" style="border-color: var(--status-warning-border); background-color: var(--status-warning-tint);">
+            <h3 style="color: var(--status-warning); margin-bottom: var(--space-xs);">5. Empirical Findings &amp; Operational Guidance</h3>
+            <p style="color: var(--text-primary);">
+              Independent evaluation across diverse benchmark and telephone call datasets identified key operational characteristics:
+            </p>
+            <ul style="padding-left: var(--space-md); color: var(--text-primary); font-size: 0.875rem; margin-top: 8px; line-height: 1.6;">
+              <li><strong>Duration &amp; Silence Padding:</strong> When audio recordings are shorter than 37.1 seconds, padding with silence maintains uniform spectral dimensions without distorting primary acoustic features.</li>
+              <li><strong>Conversational Context:</strong> Natural conversations differ from automated robocall broadcasts; multimodal cross-verification ensures high accuracy across both styles.</li>
+              <li><strong>Decision Support Notice:</strong> Model outputs reflect statistical pattern recognition to assist fraud investigation and do not represent verified legal or criminal fraud determinations.</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- -----------------------------------------------------------------------
+         VIEW 3: Privacy & Ethics
+         ----------------------------------------------------------------------- -->
+    <section class="view-section" id="viewPrivacy" aria-label="Privacy and Ethics Information">
+      <div class="workspace-card">
+        <h2 style="margin-bottom: var(--space-xs);">Privacy Guarantees &amp; Ethical Principles</h2>
+        <p style="margin-bottom: var(--space-lg);">
+          Rigorous confidentiality and data minimization standards govern all analysis performed by this platform.
+        </p>
+
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          
+          <div class="guidance-card">
+            <h3 style="margin-bottom: var(--space-2xs); color: var(--text-primary);">Local &amp; Isolated Processing</h3>
+            <p>
+              Every uploaded audio recording is decoded and evaluated entirely locally within the application server. 
+              No third-party cloud transcription, external API, or commercial LLM provider is utilized.
+            </p>
+          </div>
+
+          <div class="guidance-card">
+            <h3 style="margin-bottom: var(--space-2xs); color: var(--text-primary);">Ephemeral Temporary Workspaces</h3>
+            <p>
+              Uploads are written to temporary, cryptographically isolated scratch directories that exist solely for the duration 
+              of the analysis request. A guaranteed Python <code>finally:</code> block forcefully unlinks and deletes all temporary 
+              audio files upon response completion.
+            </p>
+          </div>
+
+          <div class="guidance-card">
+            <h3 style="margin-bottom: var(--space-2xs); color: var(--text-primary);">Zero Persistent Logging</h3>
+            <p>
+              Neither audio waveforms, spectrographic matrices, nor transcript texts are written to any permanent database, 
+              disk storage, or cloud bucket. The system does not maintain user profiles, call histories, or telemetry databases.
+            </p>
+          </div>
+
+          <div class="guidance-card">
+            <h3 style="margin-bottom: var(--space-2xs); color: var(--text-primary);">Ethical Scope &amp; Transparency</h3>
+            <p>
+              This software is designed as an investigative decision-support tool. It does not monitor active telecom lines in real time, 
+              intercept private calls without user initiation, or perform biometric voice recognition.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       Site Footer
+       ========================================================================= -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="app-container footer-inner">
+      <div>
+        <span>Adaptive Multimodal Scam Detection and Intelligence System</span>
+        <span>• Advanced Multimodal Fraud Intelligence</span>
+      </div>
+      <div class="footer-links">
+        <a href="#viewAnalyze" onclick="document.querySelector('[data-view=analyze]').click(); return false;">Analyze Call</a>
+        <a href="#viewGuide" onclick="document.querySelector('[data-view=guide]').click(); return false;">Methodology</a>
+        <a href="#viewPrivacy" onclick="document.querySelector('[data-view=privacy]').click(); return false;">Privacy Guarantees</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Application Logic Modules -->
+  <script type="module" src="/static/js/app.js?v=20261121d"></script>
+
+</body>
+</html>

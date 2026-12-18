@@ -1,0 +1,98 @@
+# ---------- Virtual environments ----------
+.venv/
+venv/
+env/
+
+# ---------- Environment variables / secrets ----------
+.env
+.env.*
+!.env.example
+
+# ---------- Datasets & transcripts (local only; never publish) ----------
+datasets/*
+!datasets/metadata/
+!datasets/processed/
+!datasets/raw/
+datasets/metadata/*
+!datasets/metadata/.gitkeep
+datasets/processed/*
+!datasets/processed/.gitkeep
+datasets/raw/*
+!datasets/raw/.gitkeep
+/data/
+
+# ---------- Model weights & checkpoints (exceeds GitHub limits / local artifacts) ----------
+models/**/*.pt
+models/**/*.pth
+models/**/*.ckpt
+models/**/*.safetensors
+models/**/*.bin
+models/**/pytorch_model.bin
+*.onnx
+*.h5
+*.torch
+!models/**/.gitkeep
+
+# ---------- Experiments (ignore research runs/weights; keep runtime-imported helpers) ----------
+experiments/*
+!experiments/.gitkeep
+!experiments/__init__.py
+!experiments/phase_9/
+experiments/phase_9/*
+!experiments/phase_9/ood_reference_parameters.json
+!experiments/phase_11/
+experiments/phase_11/*
+!experiments/phase_11/__init__.py
+!experiments/phase_11/configs/
+!experiments/phase_11/dataloaders/
+!experiments/phase_11/preprocessing/
+
+# ---------- Academic deliverables, drafts & local scratch ----------
+*.docx
+*.pptx
+ETE DOCUMENTS/
+Research_Papers/
+INTERIM_REPORT_SOURCE_MATERIAL.md
+PROJECT_CONTEXT.md
+PROJECT_MASTER_DOCUMENT.md
+que.md
+scratch/
+notebooks/
+
+# ---------- Python & test caches (placed after allowlists) ----------
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# ---------- Jupyter ----------
+.ipynb_checkpoints/
+*.ipynb_meta/data/
+
+# ---------- Node ----------
+node_modules/
+
+# ---------- Logs & temporary files ----------
+*.log
+logs/
+*.tmp
+temp/
+tmp/
+output.wav
+tests/fixtures/*.wav
+
+# ---------- IDE / OS ----------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- Build / distribution ----------
+build/
+dist/
+*.egg-info/

@@ -1,0 +1,11 @@
+{
+  "name": "adaptive-multimodal-scam-detection",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Adaptive Multimodal Scam Detection and Intelligence System",
+  "scripts": {
+    "dev": "python scripts/dev.py",
+    "test:frontend": "node tests/test_frontend_replacement.js"
+  }
+}

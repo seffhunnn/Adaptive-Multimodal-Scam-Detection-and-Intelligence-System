@@ -1,0 +1,115 @@
+/* ==========================================================================
+   Adaptive Multimodal Scam Detection and Intelligence System
+   Responsive & Accessibility Stylesheet
+   ========================================================================== */
+
+/* Tablet Breakpoint (<= 992px) */
+@media (max-width: 992px) {
+  .analysis-input-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .context-guidance-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .telemetry-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile Breakpoint (<= 640px) */
+@media (max-width: 640px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .nav-tabs {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .nav-tab-btn {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 6px 8px;
+    font-size: 0.75rem;
+  }
+
+  .workspace-card {
+    padding: var(--space-md);
+  }
+
+  .overall-result-card {
+    padding: var(--space-md);
+  }
+
+  .workspace-title-row {
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .sample-selector-group {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .telemetry-row {
+    grid-template-columns: 1fr;
+  }
+
+  .result-header-row {
+    flex-direction: column;
+  }
+
+  .result-badge-group {
+    width: 100%;
+  }
+
+  .result-metric-box {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .actions-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-primary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: Reduced Motion Preference
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .spinner {
+    animation: none;
+    border-top-color: var(--accent-gold);
+    border-right-color: var(--accent-gold);
+  }
+}
+
